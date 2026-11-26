@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hybridcrypt"
+version = "0.1.0"
+description = "Hybrid classical + post-quantum (X25519 + ML-KEM-768, Ed25519 + ML-DSA-65) secure channel library"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Vaibhav Singh" }]
+dependencies = ["cryptography>=42", "liboqs-python>=0.12"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["hybridcrypt*"]
