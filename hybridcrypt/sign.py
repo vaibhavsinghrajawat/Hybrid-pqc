@@ -44,3 +44,17 @@ def verify(identity_public_blob, message, sig_blob):
         return bool(
             verifier.verify(message, sig_blob[ED_SIG_LEN:], identity_public_blob[ED_PUB_LEN:])
         )
+
+
+def export_identity(identity_private):
+    from cryptography.hazmat.primitives.serialization import NoEncryption, PrivateFormat
+    ed_raw = identity_private["ed"].private_bytes(
+        serialization.Encoding.Raw, PrivateFormat.Raw, NoEncryption()
+    )
+    return ed_raw + identity_private["mldsa"].export_secret_key()
+
+
+def import_identity(blob):
+    ed = Ed25519PrivateKey.from_private_bytes(blob[:32])
+    signer = oqs.Signature(SIG_NAME, blob[32:])
+    return {"ed": ed, "mldsa": signer}

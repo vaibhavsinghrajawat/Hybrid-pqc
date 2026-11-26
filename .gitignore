@@ -5,3 +5,7 @@ __pycache__/
 *.egg-info/
 keys/*.key
 received/
+received_server/
+received_client/
+*.pcap
+250555.jpg
